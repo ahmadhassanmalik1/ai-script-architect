@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Video Script Architect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white min-h-screen flex flex-col items-center p-6">
+
+  <div class="max-w-2xl w-full bg-slate-800 p-8 rounded-xl shadow-2xl border border-slate-700 mt-10">
+    <h1 class="text-3xl font-bold text-cyan-400 text-center mb-2">🎬 AI Script Architect</h1>
+    <p class="text-slate-400 text-center mb-6">Generate high-converting TikTok/Reels hooks & script outlines instantly.</p>
+
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Topic / Niche:</label>
+        <input id="topicInput" type="text" placeholder="e.g., Python Automation Tips" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-600 focus:border-cyan-400 outline-none text-white">
+      </div>
+
+      <button onclick="generateScript()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 font-bold py-3 rounded-lg transition">
+        ⚡ Generate Script & Hooks
+      </button>
+    </div>
+
+    <div id="outputBox" class="hidden mt-6 p-4 bg-slate-900 rounded-lg border border-slate-700 space-y-3">
+      <h3 class="text-lg font-semibold text-cyan-300">🔥 Viral Hooks:</h3>
+      <ul id="hookList" class="list-disc pl-5 text-slate-300 text-sm space-y-1"></ul>
+
+      <h3 class="text-lg font-semibold text-cyan-300 mt-4">📋 30-Second Script Outline:</h3>
+      <p id="scriptText" class="text-slate-300 text-sm whitespace-pre-line"></p>
+    </div>
+  </div>
+
+  <script>
+    function generateScript() {
+      const topic = document.getElementById('topicInput').value;
+      if (!topic) return alert('Please enter a topic!');
+
+      const hooks = [
+        `"Stop wasting time doing ${topic} manually in 2026!"`,
+        `"Secret AI strategy for ${topic} nobody is talking about..."`,
+        `"If you care about ${topic}, watch this 15-second video."`
+      ];
+
+      const script = `[0-5s] Hook: ${hooks[0]}\n\n[5-15s] Problem: Most people struggle with ${topic} because they use outdated tools.\n\n[15-25s] Solution: Here is the modern, automated workflow you should use instead.\n\n[25-30s] Call to Action: Follow for more daily tech hacks!`;
+
+      const hookListElem = document.getElementById('hookList');
+      hookListElem.innerHTML = hooks.map(h => `<li>${h}</li>`).join('');
+
+      document.getElementById('scriptText').innerText = script;
+      document.getElementById('outputBox').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
